@@ -67,6 +67,11 @@ function verifyGate(text: string): string[] {
   if (!/expect 90 to ignore you/.test(trimmed))
     problems.push("output never allows for failed outreach (expect 90 to ignore you)");
 
+  // Stage 1h: the outreach volume must be named — 100 emails sent is the
+  // funnel's top, and without it the 4-6 replies come from nowhere.
+  if (!/Send 100/.test(trimmed)) problems.push("output never states the outreach volume (Send 100)");
+  if (/  /.test(trimmed)) problems.push("output contains a double space");
+
   return problems;
 }
 
